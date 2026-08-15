@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { site, services, testimonials } from "@/lib/site";
-import { portfolio } from "@/lib/portfolio";
+import { collections } from "@/lib/portfolio";
 
 export default function Home() {
-  const featured = portfolio.slice(0, 6);
+  // Show first 6 collections as featured work
+  const featuredCollections = collections.slice(0, 6);
 
   return (
     <div>
@@ -41,32 +42,42 @@ export default function Home() {
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-          {featured.map((item) => (
+          {featuredCollections.map((collection) => (
             <Link
-              key={item.id}
-              href="/gallery"
-              className="group relative block aspect-square overflow-hidden rounded-xl border border-line"
+              key={collection.id}
+              href={`/gallery?collection=${collection.id}`}
+              className="group relative block aspect-video overflow-hidden rounded-xl border border-line"
             >
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-surface text-4xl">
-                  {item.type === "video" ? "🎬" : "🖼️"}
-                </div>
-              )}
-              {item.type === "video" && (
-                <span className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-xs text-white">
-                  ▶
-                </span>
-              )}
-              <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-10 transition-transform duration-300 group-hover:translate-y-0">
-                <span className="block text-sm font-medium">{item.title}</span>
+              {/* Cover Image */}
+              <img
+                src={collection.coverImage}
+                alt={collection.name}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              {/* Tag */}
+              <span className="absolute left-3 top-3 px-2.5 py-1 rounded-full bg-black/60 text-xs font-medium text-white backdrop-blur-sm">
+                {collection.tag}
               </span>
+              {/* Item count */}
+              <span className="absolute right-3 top-3 px-2.5 py-1 rounded-full bg-black/60 text-xs font-medium text-white backdrop-blur-sm">
+                {collection.items.length} items
+              </span>
+              {/* Hover caption */}
+              <div className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-10 transition-transform duration-300 group-hover:translate-y-0">
+                <p className="font-semibold text-base">{collection.name}</p>
+                <p className="text-xs text-white/70">
+                  {collection.items.filter((i) => i.type === "photo").length} photos
+                  {collection.items.some((i) => i.type === "video") && (
+                    <>
+                      {" • "}
+                      {collection.items.filter((i) => i.type === "video").length} videos
+                    </>
+                  )}
+                </p>
+              </div>
             </Link>
           ))}
         </div>
@@ -87,7 +98,6 @@ export default function Home() {
                 <span className="text-2xl">{s.icon}</span>
                 <h3 className="mt-3 font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm text-muted">{s.description}</p>
-                <p className="mt-3 text-sm text-accent">from {s.fromPrice}</p>
               </div>
             ))}
           </div>

@@ -23,8 +23,7 @@ export default function ServicesPage() {
             <span className="text-3xl">{s.icon}</span>
             <h2 className="mt-4 text-lg font-semibold">{s.title}</h2>
             <p className="mt-2 flex-1 text-sm text-muted">{s.description}</p>
-            <div className="mt-6 flex items-center justify-between">
-              <p className="text-sm text-accent">from {s.fromPrice}</p>
+            <div className="mt-6 flex items-center justify-end">
               <Link
                 href="/contact"
                 className="text-sm font-medium text-foreground underline-offset-4 hover:underline"
@@ -34,19 +33,6 @@ export default function ServicesPage() {
             </div>
           </div>
         ))}
-      </div>
-
-      <div className="mt-12 rounded-2xl border border-line bg-gradient-to-br from-surface to-background p-8 text-center">
-        <h2 className="text-xl font-semibold">Not sure which fits?</h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-          We can build a package around your timeline and budget.
-        </p>
-        <Link
-          href="/pricing"
-          className="mt-5 inline-block rounded-full bg-accent px-7 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90"
-        >
-          Try the Pricing Calculator →
-        </Link>
       </div>
     </div>
   );

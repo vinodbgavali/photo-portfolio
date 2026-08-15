@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
-import { site, packages } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch to book your shoot.",
 };
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ package?: string }>;
-}) {
-  const { package: pkgId } = await searchParams;
-  const chosen = packages.find((p) => p.id === pkgId);
-
+export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-16">
       <header className="mb-12 max-w-2xl">
@@ -24,14 +17,6 @@ export default async function ContactPage({
           directly? Use the details on the right.
         </p>
       </header>
-
-      {chosen && (
-        <div className="mb-8 rounded-xl border border-accent/40 bg-accent/10 px-5 py-4 text-sm">
-          You&apos;re enquiring about the{" "}
-          <strong className="text-accent">{chosen.name} package</strong> — base{" "}
-          <strong className="text-accent">${chosen.price}</strong>. (Adjust or ignore below.)
-        </div>
-      )}
 
       <div className="grid gap-12 lg:grid-cols-5">
         <div className="lg:col-span-3">
