@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { site, testimonials } from "@/lib/site";
 
@@ -12,8 +13,16 @@ export default function AboutPage() {
     <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-12 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <div className="flex aspect-[3/4] items-center justify-center rounded-2xl border border-line bg-gradient-to-br from-elevated to-background">
-            <span className="text-6xl">📷</span>
+          <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-line bg-elevated">
+            <Image
+              src="/images/about-hero.jpg"
+              alt={site.name}
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+              placeholder="blur"
+              blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 800'%3E%3Crect fill='%231a1a1a' width='600' height='800'/%3E%3C/svg%3E"
+            />
           </div>
         </div>
 

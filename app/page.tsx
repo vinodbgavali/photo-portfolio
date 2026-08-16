@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import Image from "next/image";
 import { site, services, testimonials } from "@/lib/site";
 import { collections } from "@/lib/portfolio";
 
@@ -49,11 +50,15 @@ export default function Home() {
               className="group relative block aspect-video overflow-hidden rounded-xl border border-line"
             >
               {/* Cover Image */}
-              <img
+              <Image
                 src={collection.coverImage}
                 alt={collection.name}
+                fill
                 loading="lazy"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                placeholder="blur"
+                blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect fill='%231a1a1a' width='800' height='450'/%3E%3C/svg%3E"
               />
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />

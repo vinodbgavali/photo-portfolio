@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useState } from "react";
+import Image from "next/image";
 import { collections, type Collection, type GalleryItem } from "@/lib/portfolio";
 
 // Turns an instagram.com/reel/xxx/ or instagram.com/p/xxx/ link into an embeddable URL
@@ -28,8 +29,17 @@ interface GalleryGridProps {
 export default function GalleryGrid({ initialCollection = null }: GalleryGridProps) {
   const [activeCollection, setActiveCollection] = useState<Collection | null>(initialCollection);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [activeTag, setActiveTag] = useState<string | null>(null);
 
   const activeItem = activeCollection?.items[activeIndex] ?? null;
+
+  // Derive unique tags from the collections
+  const tags = Array.from(new Set(collections.map((c) => c.tag))).sort();
+
+  // Filter collections by the active tag (show all when no tag selected)
+  const filteredCollections = activeTag
+    ? collections.filter((c) => c.tag === activeTag)
+    : collections;
 
   function openCollection(collection: Collection, index = 0) {
     setActiveCollection(collection);
@@ -60,9 +70,36 @@ export default function GalleryGrid({ initialCollection = null }: GalleryGridPro
 
   return (
     <div onKeyDown={handleKeyDown}>
+      {/* Filter chips */}
+      <div className="mb-8 flex flex-wrap gap-2">
+        <button
+          onClick={() => setActiveTag(null)}
+          className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+            activeTag === null
+              ? "bg-foreground text-background"
+              : "bg-surface border border-line text-muted hover:border-foreground/50"
+          }`}
+        >
+          All
+        </button>
+        {tags.map((tag) => (
+          <button
+            key={tag}
+            onClick={() => setActiveTag(tag)}
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              activeTag === tag
+                ? "bg-foreground text-background"
+                : "bg-surface border border-line text-muted hover:border-foreground/50"
+            }`}
+          >
+            {tag}
+          </button>
+        ))}
+      </div>
+
       {/* Collections Grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {collections.map((collection) => (
+        {filteredCollections.map((collection) => (
           <button
             key={collection.id}
             onClick={() => openCollection(collection)}
@@ -70,11 +107,15 @@ export default function GalleryGrid({ initialCollection = null }: GalleryGridPro
           >
             {/* Cover Image */}
             <div className="aspect-video relative overflow-hidden">
-              <img
+              <Image
                 src={collection.coverImage}
                 alt={collection.name}
+                fill
                 loading="lazy"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                placeholder="blur"
+                blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect fill='%231a1a1a' width='800' height='450'/%3E%3C/svg%3E"
               />
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -159,10 +200,14 @@ export default function GalleryGrid({ initialCollection = null }: GalleryGridPro
             onClick={(e) => e.stopPropagation()}
           >
             {activeItem.type === "photo" && activeItem.image ? (
-              <img
+              <Image
                 src={activeItem.image}
                 alt={activeItem.title}
+                width={1200}
+                height={800}
                 className="max-h-[85vh] max-w-full object-contain rounded-lg"
+                placeholder="blur"
+                blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect fill='%231a1a1a' width='1200' height='800'/%3E%3C/svg%3E"
               />
             ) : (
               <VideoView item={activeItem} />
@@ -195,10 +240,14 @@ export default function GalleryGrid({ initialCollection = null }: GalleryGridPro
                   aria-label={`Go to ${item.title}`}
                   aria-current={idx === activeIndex ? "true" : "false"}
                 >
-                  <img
-                    src={item.image}
+                  <Image
+                    src={item.image || "/images/placeholder.svg"}
                     alt={item.title}
+                    fill
                     className="h-full w-full object-cover"
+                    placeholder="blur"
+                    blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect fill='%231a1a1a' width='80' height='80'/%3E%3C/svg%3E"
+                    sizes="80px"
                   />
                   {item.type === "video" && (
                     <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-2xl">▶</span>
